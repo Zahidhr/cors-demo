@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORS Demo - Bank Transfer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🏦 Bank Transfer Simulator</h1>
+        <p class="subtitle">CORS Learning Project</p>
+        
+        <!-- Login Section -->
+        <div class="card" id="loginSection">
+            <h2>Login</h2>
+            <div class="form-group">
+                <label>Username:</label>
+                <input type="text" id="username" value="zahid" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" id="password" value="password123" placeholder="Enter password">
+            </div>
+            <button onclick="login()" class="btn btn-primary">Login</button>
+            
+            <div class="info-box">
+                <strong>Test Credentials:</strong><br>
+                Username: zahid | Password: password123<br>
+                Username: john | Password: pass456
+            </div>
+        </div>
+        
+        <!-- Dashboard Section (Hidden initially) -->
+        <div class="card" id="dashboardSection" style="display: none;">
+            <h2>Welcome, <span id="displayUsername"></span>!</h2>
+            
+            <div class="balance-card">
+                <h3>Account Balance</h3>
+                <div id="balanceDisplay" class="balance-amount">Click "Check Balance"</div>
+                <button onclick="checkBalance()" class="btn btn-secondary">Check Balance</button>
+            </div>
+            
+            <div class="transfer-card">
+                <h3>Transfer Money</h3>
+                <div class="form-group">
+                    <label>To Account:</label>
+                    <input type="text" id="toAccount" placeholder="e.g., ACC002" value="ACC002">
+                </div>
+                <div class="form-group">
+                    <label>Amount:</label>
+                    <input type="number" id="amount" placeholder="Enter amount" value="1000">
+                </div>
+                <button onclick="transferMoney()" class="btn btn-primary">Transfer</button>
+            </div>
+            
+            <div class="danger-zone">
+                <h3>⚠️ Danger Zone</h3>
+                <p>Test DELETE method (triggers preflight)</p>
+                <button onclick="deleteAccount()" class="btn btn-danger">Delete Account (Demo)</button>
+            </div>
+            
+            <button onclick="logout()" class="btn btn-secondary">Logout</button>
+        </div>
+        
+        <!-- Console Log Section -->
+        <div class="card">
+            <h2>📋 Activity Log</h2>
+            <div id="consoleLog" class="console-log">
+                <div class="log-entry">Open browser DevTools (F12) → Network tab to see CORS headers!</div>
+            </div>
+            <button onclick="clearLog()" class="btn btn-secondary btn-sm">Clear Log</button>
+        </div>
+        
+        <!-- CORS Info Box -->
+        <div class="info-box cors-info">
+            <h3>🔍 What to Look For:</h3>
+            <ul>
+                <li><strong>Phase 1 (No CORS):</strong> See CORS error in console</li>
+                <li><strong>Phase 2 (AllowAll):</strong> Works but insecure</li>
+                <li><strong>Phase 3 (Specific Origin):</strong> Proper CORS setup</li>
+                <li><strong>Preflight:</strong> Watch Network tab for OPTIONS request before DELETE</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
